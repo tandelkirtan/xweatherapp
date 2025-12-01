@@ -51,20 +51,14 @@ function App() {
     fetchWeather(city);
   };
 
-  const handleKeyPress = (e) => {
-    if (e.key === "Enter") {
-      searchWeather();
-    }
-  };
-
   return (
     <div className="main_div">
       <div className="search_div">
         <input
+        type="text"
           placeholder="Enter City Name..."
           value={city}
           onChange={(e) => setCity(e.target.value)}
-          onKeyPress={handleKeyPress}
         ></input>
         <button onClick={searchWeather}>Search</button>
       </div>
