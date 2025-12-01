@@ -6,13 +6,13 @@ let API_KEY = "5529cb2a32d2478290284321250112";
 
 function App() {
   const [city, setCity] = useState("");
-  const [isloading, setIsloading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false); // Fixed typo
   const [showData, setShowData] = useState(false);
   const [data, setData] = useState(null);
   const [error, setError] = useState(null);
 
   const fetchWeather = async (cityname) => {
-    setIsloading(true);
+    setIsLoading(true);
     setShowData(false);
     setError(null);
     setData(null);
@@ -30,12 +30,12 @@ function App() {
       const weatherData = await response.json();
       console.log(weatherData);
       setData(weatherData);
-      setIsloading(false);
+      setIsLoading(false);
       setShowData(true);
       
     } catch (err) {
       console.error(err);
-      setIsloading(false);
+      setIsLoading(false);
       setShowData(false);
       setError(err.message);
       alert(`Failed to fetch weather data: ${err.message}`);
@@ -55,21 +55,21 @@ function App() {
     <div className="main_div">
       <div className="search_div">
         <input
-        type="text"
+          type="text"
           placeholder="Enter City Name..."
           value={city}
           onChange={(e) => setCity(e.target.value)}
-        ></input>
+        />
         <button onClick={searchWeather}>Search</button>
       </div>
-      {isloading ? <p>Loading data…</p> : null}
+      {isLoading ? <p>Loading data…</p> : null} {/* Fixed to isLoading */}
       {error && <p style={{ color: "red" }}>Error: {error}</p>}
       {showData && data && (
-        <div className="display">
-          <WeatherCard name={"Temprature"} data={data.current.temp_c} />
-          <WeatherCard name={"Humidity"} data={data.current.humidity} />
+        <div className="display weather-cards"> {/* Added weather-cards class */}
+          <WeatherCard name={"Temperature"} data={`${data.current.temp_c}°C`} />
+          <WeatherCard name={"Humidity"} data={`${data.current.humidity}%`} />
           <WeatherCard name={"Condition"} data={data.current.condition.text} />
-          <WeatherCard name={"Wind Speed"} data={data.current.wind_kph} />
+          <WeatherCard name={"Wind Speed"} data={`${data.current.wind_kph} kph`} />
         </div>
       )}
     </div>
