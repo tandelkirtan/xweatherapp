@@ -62,7 +62,7 @@ function App() {
         />
         <button onClick={searchWeather}>Search</button>
       </div>
-      {isLoading ? <p>Loading data…</p> : null} {/* Fixed to isLoading */}
+      {isLoading ? <p>Loading data...</p> : null} {/* Fixed to isLoading */}
       {error && <p style={{ color: "red" }}>Error: {error}</p>}
       {showData && data && (
         <div className="display weather-cards"> {/* Added weather-cards class */}
